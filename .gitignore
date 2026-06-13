@@ -1,0 +1,23 @@
+# Build output
+build/
+out/
+
+# Gradle cache
+.gradle/
+
+# H2 database files
+*.mv.db
+*.trace.db
+spacetravel_db*
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.class
+
+# macOS
+.DS_Store
+
+# Claude Code internal files
+.claude/
