@@ -21,6 +21,7 @@ public class Main {
         testPlanetCrud();
         testTicketCrud();
         testTicketValidation();
+        testDeleteClientWithTickets();
 
         HibernateUtil.shutdown();
     }
@@ -181,6 +182,21 @@ public class Main {
             System.out.println("ERROR: non-existent planet was accepted");
         } catch (IllegalArgumentException e) {
             System.out.println("OK — non-existent planet rejected: " + e.getMessage());
+        }
+    }
+
+    // ─── FK protection ────────────────────────────────────────────────────────
+
+    private static void testDeleteClientWithTickets() {
+        System.out.println("\n========== Delete Client With Tickets ==========");
+        ClientCrudService service = new ClientCrudService();
+
+        // client id=1 has tickets from V2 migration
+        try {
+            service.deleteById(1L);
+            System.out.println("ERROR: deletion of client with tickets was allowed");
+        } catch (IllegalStateException e) {
+            System.out.println("OK — rejected with clear message: " + e.getMessage());
         }
     }
 }

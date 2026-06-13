@@ -4,6 +4,7 @@ import com.spacetravel.entity.Client;
 import com.spacetravel.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.exception.ConstraintViolationException;
 
 import java.util.List;
 
@@ -42,9 +43,16 @@ public class ClientCrudService {
     public void delete(Client client) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Transaction tx = session.beginTransaction();
-            Client managed = session.contains(client) ? client : session.merge(client);
-            session.remove(managed);
-            tx.commit();
+            try {
+                Client managed = session.contains(client) ? client : session.merge(client);
+                session.remove(managed);
+                tx.commit();
+            } catch (ConstraintViolationException e) {
+                tx.rollback();
+                throw new IllegalStateException(
+                        "Cannot delete client id=" + client.getId()
+                        + " because they still have tickets assigned.", e);
+            }
         }
     }
 
