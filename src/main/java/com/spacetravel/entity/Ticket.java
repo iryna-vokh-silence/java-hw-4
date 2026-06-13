@@ -2,6 +2,7 @@ package com.spacetravel.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 
 @Entity
 @Table(name = "ticket")
@@ -29,7 +30,7 @@ public class Ticket {
     public Ticket() {}
 
     public Ticket(Client client, Planet fromPlanet, Planet toPlanet) {
-        this.createdAt = LocalDateTime.now();
+        this.createdAt = LocalDateTime.now(ZoneOffset.UTC);
         this.client = client;
         this.fromPlanet = fromPlanet;
         this.toPlanet = toPlanet;
